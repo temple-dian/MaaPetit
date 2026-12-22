@@ -1015,7 +1015,7 @@ export function StarseaWorkbenchModal({
                             <CollectIcon
                               checked={isVisited}
                               label={`${t('handbook.markVisited')} · ${displayName}`}
-                              onToggle={() => toggle(item.id)}
+                              onToggle={() => toggle(item.id, displayName)}
                               className={clsx(
                                 'w-[72px] h-[72px] rounded-panel p-1 border shrink-0 inline-flex items-center justify-center overflow-hidden',
                                 starseaThumbClass(item.plus, isHl),
@@ -1139,7 +1139,7 @@ export function StarseaWorkbenchModal({
                             <CollectIcon
                               checked={isVisited}
                               label={`${t('handbook.markVisited')} · ${displayName}`}
-                              onToggle={() => toggle(item.id)}
+                              onToggle={() => toggle(item.id, displayName)}
                               className={clsx(
                                 'w-[72px] h-[72px] rounded-panel p-1 @[940px]:w-[50px] @[940px]:h-[50px] @[1120px]:w-[54px] @[1120px]:h-[54px] @[1400px]:w-[58px] @[1400px]:h-[58px] @[940px]:rounded-md @[940px]:p-[3px] shrink-0 border inline-flex items-center justify-center overflow-hidden',
                                 starseaThumbClass(item.plus, isHl),
@@ -1266,7 +1266,7 @@ export function StarseaWorkbenchModal({
                 visited={owned.has(islet.id)}
                 compact
                 getRegion={getRegion}
-                onVisit={() => toggle(islet.id)}
+                onVisit={() => toggle(islet.id, handbookName(islet.names, locale))}
                 onSelect={selectIslet}
                 onHighlight={showHighlight}
                 onCloseDrawer={() => setSelected(null)}
@@ -1294,7 +1294,7 @@ export function StarseaWorkbenchModal({
               <button
                 type="button"
                 aria-pressed={owned.has(islet.id)}
-                onClick={() => toggle(islet.id)}
+                onClick={() => toggle(islet.id, handbookName(islet.names, locale))}
                 className={clsx(
                   'mp-btn mp-btn-sm',
                   owned.has(islet.id) &&
@@ -1315,7 +1315,7 @@ export function StarseaWorkbenchModal({
               compact
               hideHeader
               getRegion={getRegion}
-              onVisit={() => toggle(islet.id)}
+              onVisit={() => toggle(islet.id, handbookName(islet.names, locale))}
               onSelect={selectIslet}
               onHighlight={showHighlight}
               caught={caught}
@@ -1338,7 +1338,7 @@ export function StarseaWorkbenchModal({
               islet={islet}
               visited={owned.has(islet.id)}
               getRegion={getRegion}
-              onVisit={() => toggle(islet.id)}
+              onVisit={() => toggle(islet.id, handbookName(islet.names, locale))}
               onSelect={selectIslet}
               onHighlight={showHighlight}
               caught={caught}
@@ -1474,7 +1474,7 @@ export function StarseaWorkbenchModal({
               islet={islet}
               visited={owned.has(islet.id)}
               getRegion={getRegion}
-              onVisit={() => toggle(islet.id)}
+              onVisit={() => toggle(islet.id, handbookName(islet.names, locale))}
               onSelect={selectIslet}
               onHighlight={showHighlight}
               caught={caught}

@@ -364,7 +364,7 @@ export function CreatureWorkbenchModal({
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
-            onClick={() => toggle(creature.id)}
+            onClick={() => toggle(creature.id, handbookName(creature.names, language))}
             aria-pressed={owned.has(creature.id)}
             className="mp-btn mp-btn-sm"
           >
@@ -830,7 +830,7 @@ export function CreatureWorkbenchModal({
                               <CollectIcon
                                 checked={isOwned}
                                 label={`${t('handbook.markOwned')} · ${displayName}`}
-                                onToggle={() => toggle(item.id)}
+                                onToggle={() => toggle(item.id, displayName)}
                                 className={clsx(
                                   'w-[72px] h-[72px] rounded-panel p-1 @[940px]:w-[50px] @[940px]:h-[50px] @[1120px]:w-[54px] @[1120px]:h-[54px] @[1400px]:w-[58px] @[1400px]:h-[58px] @[940px]:rounded-md @[940px]:p-[3px] shrink-0 border inline-flex items-center justify-center overflow-hidden',
                                   creatureThumbClass(item.rank),

@@ -8,6 +8,8 @@ import { cookingDetails, cuisineByName } from '@/utils/handbookCooking';
 import { neighbors } from '@/utils/handbookNeighbors';
 import { makeWorkbenchDom, WorkbenchElement } from './stubs/workbenchDom';
 
+vi.mock('sonner', () => ({ toast: vi.fn() }));
+
 vi.mock('@/stores/appStore', () => {
   const state = { hotkeys: { toggleDialogue: 'F9' }, explorationSettings: {} };
   const useAppStore = Object.assign((selector: (value: typeof state) => unknown) => selector(state), {

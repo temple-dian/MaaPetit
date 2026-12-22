@@ -284,7 +284,7 @@ export function NeighborWorkbenchModal({
         {playerNicknames.length > 0 && <p className="text-sm text-text-secondary">{playerNicknames.join(' · ')}</p>}
         <button
           type="button"
-          onClick={() => toggle(neighbor.id)}
+          onClick={() => toggle(neighbor.id, name)}
           aria-pressed={owned.has(neighbor.id)}
           className={handbookControl}
         >
